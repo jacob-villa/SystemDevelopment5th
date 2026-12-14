@@ -76,7 +76,17 @@ class Calculator:
             raise ValueError("Cannot divide by zero")
         return a / b
 
+    def _validate_input(self, *values):
+        """
+        Validate that all input values are within the acceptable range
 
+        Args:
+            *values: Variable number of values to validate
 
+        Raises:
+            InvalidInputException: If any value is > 1000000 or < -1000000
+        """
 
-
+        for value in values:
+            if value > 1000000 or value < -1000000:
+                raise InvalidInputException(f"Value {value} is outside the valid range (-1000000 to 1000000).")
