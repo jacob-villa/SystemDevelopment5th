@@ -156,3 +156,25 @@ class TestDivision:
         assert result == expected
 
 
+class TestInvalidInput:
+    """Tests for invalid input handling."""
+    # Values outside range must raise InvalidInputException
+
+    def test_above_valid_input(self):
+        """Test with values above valid input."""
+        calc = Calculator()
+        a = 1000001  # Example of above valid input
+        b = 5
+
+        with pytest.raises(InvalidInputException):
+            calc.add(a, b)
+
+    def test_below_valid_input(self):
+        """Test with values below valid input."""
+        calc = Calculator()
+        a = -1000001  # Example of below valid input
+        b = 5
+
+        with pytest.raises(InvalidInputException):
+            calc.add(a, b)
+    
