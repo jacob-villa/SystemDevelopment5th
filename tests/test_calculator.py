@@ -114,6 +114,14 @@ class TestSubtraction:
     def test_subtract_positive_numbers(self):
         """Test subtracting positive numbers."""
         # TODO: Implement
+        calc = Calculator()
+        a = 5
+        b = 3
+        expected = 2
+
+        result = calc.subtract(a, b)
+
+        assert result == expected
 
 
 class TestMultiplication:
@@ -122,6 +130,14 @@ class TestMultiplication:
     def test_multiply_positive_numbers(self):
         """Test multiplying positive numbers."""
         # TODO: Implement
+        calc = Calculator()
+        a = 5
+        b = 3
+        expected = 15
+
+        result = calc.multiply(a, b)
+
+        assert result == expected
 
 
 class TestDivision:
@@ -130,6 +146,13 @@ class TestDivision:
     def test_divide_positive_numbers(self):
         """Test dividing positive numbers."""
         # TODO: Implement
+        calc = Calculator()
+        a = 6
+        b = 3
+        expected = 2
 
+        result = calc.divide(a, b)
+
+        assert result == expected
 
 
