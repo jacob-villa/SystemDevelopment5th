@@ -139,6 +139,20 @@ class TestMultiplication:
 
         assert result == expected
 
+    @pytest.mark.parametrize(
+        ("a", "b"),
+        [
+            (1000001, 5),
+            (5, -1000001),
+        ],
+    )
+    def test_multiply_rejects_invalid_operands(self, a, b):
+        """Test that every multiply operand is validated."""
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.multiply(a, b)
+
 
 class TestDivision:
     """Tests for the divide method."""
@@ -154,6 +168,29 @@ class TestDivision:
         result = calc.divide(a, b)
 
         assert result == expected
+
+    def test_divide_by_zero(self):
+        """Test dividing by zero raises ValueError."""
+        calc = Calculator()
+        a = 5
+        b = 0
+
+        with pytest.raises(ValueError, match="^Cannot divide by zero$"):
+            calc.divide(a, b)
+
+    @pytest.mark.parametrize(
+        ("a", "b"),
+        [
+            (1000001, 5),
+            (5, -1000001),
+        ],
+    )
+    def test_divide_rejects_invalid_operands(self, a, b):
+        """Test that every divide operand is validated."""
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.divide(a, b)
 
 
 class TestInvalidInput:
@@ -177,4 +214,29 @@ class TestInvalidInput:
 
         with pytest.raises(InvalidInputException):
             calc.add(a, b)
+
+    @pytest.mark.parametrize("boundary", [Calculator.MIN_VALUE, Calculator.MAX_VALUE])
+    def test_valid_boundary_values_are_not_rejected(self, boundary):
+        """Test that both inclusive boundaries remain valid."""
+        calc = Calculator()
+
+        assert calc.add(boundary, 0) == boundary
+
+    @pytest.mark.parametrize("boundary", [1000001, -1000001])
+    def test_values_outside_inclusive_boundaries_are_rejected(self, boundary):
+        """Test values immediately outside the valid range."""
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.add(boundary, 0)
+
+    def test_invalid_input_exception_contains_value_and_range(self):
+        """Test the InvalidInputException message."""
+        calc = Calculator()
+
+        with pytest.raises(
+            InvalidInputException,
+            match=r"^Value 1000001 is outside the valid range \(-1000000 to 1000000\)\.$",
+        ):
+            calc.add(1000001, 0)
     
