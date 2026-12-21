@@ -195,6 +195,7 @@ class TestDivision:
 
 class TestInvalidInput:
     """Tests for invalid input handling."""
+
     # Values outside range must raise InvalidInputException
 
     def test_above_valid_input(self):
@@ -239,4 +240,3 @@ class TestInvalidInput:
             match=r"^Value 1000001 is outside the valid range \(-1000000 to 1000000\)\.$",
         ):
             calc.add(1000001, 0)
-    
