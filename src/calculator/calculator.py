@@ -92,6 +92,7 @@ class Calculator:
         Raises:
             InvalidInputException: If any value is > 1000000 or < -1000000
         """
+        print("Helooooooooooooooo")
 
         for value in values:
             if value > self.MAX_VALUE or value < self.MIN_VALUE:
